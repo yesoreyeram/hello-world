@@ -1,0 +1,5 @@
+bin/
+*.class
+*.o
+*.hi
+*.exe
