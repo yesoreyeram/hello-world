@@ -3,3 +3,8 @@ bin/
 *.o
 *.hi
 *.exe
+*.cmi
+*.cmo
+*.beam
+nimcache/
+*.dSYM/

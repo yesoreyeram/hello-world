@@ -1,12 +1,15 @@
 # hello-world-polyglot
 
-"Hello, World!" implemented in 21 languages, one directory per language.
+"Hello, World!" implemented in 38 languages, one directory per language.
 
 ## Layout
 
 ```
-c/  cpp/  csharp/  dart/  elixir/  go/  haskell/  java/  javascript/  kotlin/
-lua/  perl/  php/  python/  r/  ruby/  rust/  scala/  swift/  typescript/  bash/
+applescript/  awk/     bash/    c/       cpp/     csharp/  dart/    elixir/
+erlang/       expect/  fortran/ go/      haskell/ java/    javascript/
+kotlin/       lisp/    lua/     m4/      make/    nim/     objc/    ocaml/
+perl/         php/     python/  r/       ruby/    rust/    scala/   scheme/
+sed/          sql/     swift/   tcl/     typescript/  zig/  zsh/
 ```
 
 Every program prints exactly `Hello, World!` followed by a newline.
@@ -35,6 +38,23 @@ Every program prints exactly `Hello, World!` followed by a newline.
 | Scala | `scala scala/hello.scala` (Scala 3) |
 | Swift | `swift swift/hello.swift` |
 | TypeScript | `npx tsx typescript/hello.ts` (or `tsc` then `node`) |
+| Zig | `zig run zig/hello.zig` |
+| Nim | `nim r --hints:off nim/hello.nim` |
+| Fortran | `gfortran fortran/hello.f90 -o bin/hello-f90 && bin/hello-f90` |
+| Objective-C | `clang -framework Foundation objc/hello.m -o bin/hello-objc && bin/hello-objc` |
+| OCaml | `ocaml ocaml/hello.ml` |
+| Common Lisp | `sbcl --script lisp/hello.lisp` |
+| Scheme | `guile --no-auto-compile -q scheme/hello.scm` |
+| Erlang | `escript erlang/hello.erl` |
+| Tcl | `tclsh tcl/hello.tcl` |
+| Awk | `awk -f awk/hello.awk /dev/null` |
+| Zsh | `zsh zsh/hello.zsh` |
+| SQL (SQLite) | `sqlite3 :memory: ".read sql/hello.sql"` |
+| Make | `make -s -C make` |
+| M4 | `m4 m4/hello.m4` |
+| Expect | `expect -f expect/hello.exp` |
+| AppleScript | `osascript applescript/hello.applescript` (macOS only) |
+| sed | `echo x \| sed -f sed/hello.sed` |
 | Bash | `bash bash/hello.sh` |
 
 Compiled outputs go to `bin/`, which is gitignored. Create it first: `mkdir -p bin`.
