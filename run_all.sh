@@ -54,6 +54,16 @@ check Dart     dart    dart   run dart/hello.dart
 check Scala    scala   scala  scala/hello.scala
 check "C#"     dotnet  dotnet run --project csharp
 check Bash     bash    bash   bash/hello.sh
+check TypeScript tsx   tsx    typescript/hello.ts
+if command -v kotlinc >/dev/null 2>&1; then
+  if kotlinc kotlin/hello.kt -include-runtime -d bin/hello.jar >/dev/null 2>&1; then
+    check Kotlin java java -jar bin/hello.jar
+  else
+    printf 'FAIL %-12s (compile error)\n' Kotlin; fail=$((fail+1))
+  fi
+else
+  printf 'SKIP %-12s (kotlinc not found)\n' Kotlin; skip=$((skip+1))
+fi
 
 printf '\n%d passed, %d failed, %d skipped\n' "$pass" "$fail" "$skip"
 [ "$fail" -eq 0 ]
